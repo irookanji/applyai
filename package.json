@@ -32,9 +32,9 @@
     "prepare": "husky"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.7",
-    "@types/bun": "1.4.4",
+    "@biomejs/biome": "2.6.8",
+    "@types/bun": "1.4.5",
     "husky": "9.1.7",
-    "knip": "6.45.1"
+    "knip": "6.46.1"
   }
 }
