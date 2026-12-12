@@ -1,6 +1,20 @@
 import { afterEach, beforeEach, describe, expect, it, jest, mock } from 'bun:test';
 
-import { debounce } from './utils';
+import { cn, debounce } from './utils';
+
+describe('cn', () => {
+  it('drops conflicting Tailwind classes and keeps the later one', () => {
+    expect(cn('px-4 py-2', 'px-2')).toBe('py-2 px-2');
+  });
+
+  it('skips falsy values and joins conditional classes', () => {
+    expect(cn('border', false && 'hidden', undefined, 'text-ink')).toBe('border text-ink');
+  });
+
+  it('resolves custom theme color conflicts', () => {
+    expect(cn('bg-surface text-ink', 'bg-primary')).toBe('text-ink bg-primary');
+  });
+});
 
 describe('debounce', () => {
   beforeEach(() => {

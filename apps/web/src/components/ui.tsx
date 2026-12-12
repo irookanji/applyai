@@ -1,6 +1,8 @@
 import type { ApplicationStatus } from '@applyai/shared';
 import { statusLabels } from '@applyai/shared';
 
+import { cn } from '@/lib/utils';
+
 type ButtonVariant = 'primary' | 'secondary' | 'ghost';
 
 type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
@@ -13,15 +15,14 @@ const variantClasses: Readonly<Record<ButtonVariant, string>> = {
   ghost: 'text-muted hover:bg-neutral-soft',
 };
 
-export const Button = ({
-  variant = 'secondary',
-  className = '',
-  children,
-  ...props
-}: ButtonProps) => {
+export const Button = ({ variant = 'secondary', className, children, ...props }: ButtonProps) => {
   return (
     <button
-      className={`inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50 ${variantClasses[variant]} ${className}`}
+      className={cn(
+        'inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50',
+        variantClasses[variant],
+        className,
+      )}
       {...props}
     >
       {children}
@@ -42,7 +43,7 @@ const badgeClasses: Readonly<Record<ApplicationStatus, string>> = {
 
 export const Badge = ({ status }: BadgeProps) => {
   return (
-    <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${badgeClasses[status]}`}>
+    <span className={cn('rounded-full px-2.5 py-1 text-xs font-medium', badgeClasses[status])}>
       {statusLabels[status]}
     </span>
   );
@@ -55,8 +56,13 @@ type CardProps = {
   readonly onClick?: () => void;
 };
 
-export const Card = ({ children, className = '', selected = false, onClick }: CardProps) => {
-  const cardClassName = `w-full rounded-2xl border bg-surface p-4 text-left transition ${selected ? 'border-primary bg-primary-soft shadow-sm' : 'border-border hover:border-primary/40'} ${onClick ? 'cursor-pointer' : ''} ${className}`;
+export const Card = ({ children, className, selected = false, onClick }: CardProps) => {
+  const cardClassName = cn(
+    'w-full rounded-2xl border bg-surface p-4 text-left transition',
+    selected ? 'border-primary bg-primary-soft shadow-sm' : 'border-border hover:border-primary/40',
+    onClick && 'cursor-pointer',
+    className,
+  );
 
   if (onClick) {
     return (
@@ -80,9 +86,10 @@ export const FilterPill = ({ label, active, onClick }: FilterPillProps) => {
     <button
       type="button"
       onClick={onClick}
-      className={`rounded-full px-3 py-1.5 text-sm font-medium transition ${
-        active ? 'bg-ink text-surface' : 'bg-neutral-soft text-muted hover:text-ink'
-      }`}
+      className={cn(
+        'rounded-full px-3 py-1.5 text-sm font-medium transition',
+        active ? 'bg-ink text-surface' : 'bg-neutral-soft text-muted hover:text-ink',
+      )}
     >
       {label}
     </button>
@@ -105,7 +112,7 @@ const toneClasses: Readonly<Record<NonNullable<StatCardProps['tone']>, string>> 
 export const StatCard = ({ label, value, tone = 'default' }: StatCardProps) => {
   return (
     <div className="rounded-2xl border border-border bg-surface px-5 py-4">
-      <div className={`text-2xl font-semibold ${toneClasses[tone]}`}>{value}</div>
+      <div className={cn('text-2xl font-semibold', toneClasses[tone])}>{value}</div>
       <div className="text-sm text-muted">{label}</div>
     </div>
   );
@@ -211,9 +218,10 @@ export const ToggleSwitch = ({
 }: ToggleSwitchProps) => {
   return (
     <label
-      className={`flex items-start justify-between gap-4 rounded-xl border border-border bg-surface px-4 py-3 ${
-        disabled ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'
-      }`}
+      className={cn(
+        'flex items-start justify-between gap-4 rounded-xl border border-border bg-surface px-4 py-3',
+        disabled ? 'cursor-not-allowed opacity-60' : 'cursor-pointer',
+      )}
     >
       <span className="space-y-1">
         <span className="block text-sm font-medium text-ink">{label}</span>
@@ -226,14 +234,16 @@ export const ToggleSwitch = ({
         aria-label={label}
         disabled={disabled}
         onClick={() => onChange(!checked)}
-        className={`relative mt-0.5 h-6 w-11 shrink-0 rounded-full transition ${
-          checked ? 'bg-primary' : 'bg-neutral-soft'
-        }`}
+        className={cn(
+          'relative mt-0.5 h-6 w-11 shrink-0 rounded-full transition',
+          checked ? 'bg-primary' : 'bg-neutral-soft',
+        )}
       >
         <span
-          className={`absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow transition ${
-            checked ? 'translate-x-5' : 'translate-x-0'
-          }`}
+          className={cn(
+            'absolute top-0.5 left-0.5 h-5 w-5 rounded-full bg-white shadow transition',
+            checked ? 'translate-x-5' : 'translate-x-0',
+          )}
         />
       </button>
     </label>
