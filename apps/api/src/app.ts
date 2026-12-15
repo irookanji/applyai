@@ -1,6 +1,7 @@
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { logger } from 'hono/logger';
+import { ZodError } from 'zod';
 
 import type { Db } from '@applyai/db';
 
@@ -33,7 +34,7 @@ export function createApp(db: Db) {
   app.onError((error, c) => {
     console.error('API error: %o', error);
 
-    if (error instanceof Error) {
+    if (error instanceof ZodError) {
       return c.json({ error: error.message }, 400);
     }
 
