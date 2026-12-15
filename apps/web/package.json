@@ -14,7 +14,7 @@
     "@preact/signals-react": "3.12.0",
     "@react-pdf/renderer": "4.9.2",
     "@tanstack/react-form": "1.33.6",
-    "@tanstack/react-query": "5.108.6",
+    "@tanstack/react-query": "5.108.7",
     "clsx": "2.1.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -32,7 +32,7 @@
     "babel-plugin-react-compiler": "1.0.0",
     "tailwindcss": "4.3.5",
     "typescript": "7.0.2",
-    "vite": "8.4.1"
+    "vite": "8.4.2"
   },
   "optionalDependencies": {
     "@typescript/typescript-darwin-arm64": "7.0.2",
